@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maison Nyota — Restaurant, Pizzeria & Salons VIP · Yaoundé</title>
+<meta name="description" content="Maison Nyota, Yaoundé. Restaurant, pizzeria, salons VIP et terrasse, ouvert 24h/24. Sur place, à emporter et en livraison. Projet portfolio, restaurant fictif.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f0d0b; --bg2:#171411; --card:#1e1a16; --line:#2e2822;
+  --gold:#c9a25b; --gold2:#e3c488; --red:#b8332a; --text:#efe8de; --muted:#a59a8c;
+  --serif:'Playfair Display',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;font-weight:300}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.eyebrow{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:500}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15}
+h2{font-size:clamp(2rem,4vw,3rem);margin:.4rem 0 1rem}
+.lead{color:var(--muted);max-width:620px;font-size:1.05rem}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.7rem;border-radius:2px;font-weight:500;font-size:.92rem;letter-spacing:.04em;transition:.25s;cursor:pointer;border:1px solid transparent;font-family:var(--sans)}
+.btn-gold{background:var(--gold);color:#140f08}
+.btn-gold:hover{background:var(--gold2)}
+.btn-ghost{border-color:rgba(239,232,222,.4);color:var(--text)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+section{padding:110px 0}
+
+/* NAV */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:.3s;padding:22px 0}
+nav.scrolled{background:rgba(15,13,11,.94);backdrop-filter:blur(10px);padding:14px 0;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-mark{width:42px;height:42px;border:1px solid var(--gold);display:grid;place-items:center;transform:rotate(45deg)}
+.logo-mark svg{transform:rotate(-45deg)}
+.logo-text{font-family:var(--serif);font-size:1.45rem;letter-spacing:.02em}
+.logo-text small{display:block;font-family:var(--sans);font-size:.62rem;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin-top:-2px}
+.nav-links{display:flex;gap:30px;list-style:none;font-size:.88rem}
+.nav-links a{color:var(--muted);transition:.2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:14px}
+.lang{display:flex;border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--muted);padding:6px 10px;font-size:.75rem;cursor:pointer;font-family:var(--sans)}
+.lang button.on{background:var(--gold);color:#140f08}
+.burger{display:none;background:none;border:0;color:var(--text);cursor:pointer}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;padding:140px 0 80px;
+  background:linear-gradient(100deg,rgba(15,13,11,.95) 20%,rgba(15,13,11,.55) 60%,rgba(15,13,11,.35)),
+  url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1900&q=80') center/cover,#1a1510}
+.hero h1{font-size:clamp(2.8rem,6.5vw,5.4rem);margin:1rem 0 1.4rem;max-width:760px}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero p{max-width:540px;color:#cfc5b8;font-size:1.1rem;margin-bottom:2.2rem}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.open-pill{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(201,162,91,.4);padding:7px 14px;border-radius:40px;font-size:.8rem;background:rgba(15,13,11,.5)}
+.dot{width:8px;height:8px;border-radius:50%;background:#4cc36b;box-shadow:0 0 0 0 rgba(76,195,107,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(76,195,107,0)}100%{box-shadow:0 0 0 0 rgba(76,195,107,0)}}
+.scroll-cue{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);font-size:.7rem;letter-spacing:.3em;color:var(--muted);text-transform:uppercase}
+
+/* INFO BAR */
+.infobar{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.infobar .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.info{padding:30px 24px;display:flex;gap:16px;align-items:center;border-right:1px solid var(--line)}
+.info:last-child{border-right:0}
+.info svg{flex:none;color:var(--gold)}
+.info b{display:block;font-weight:500;font-size:.95rem}
+.info span{color:var(--muted);font-size:.84rem}
+
+/* ABOUT */
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-imgs{position:relative;height:540px}
+.about-imgs img{position:absolute;object-fit:cover;border-radius:2px}
+.about-imgs .a1{width:75%;height:78%;top:0;left:0}
+.about-imgs .a2{width:55%;height:52%;bottom:0;right:0;border:8px solid var(--bg)}
+.badge{position:absolute;left:-20px;bottom:40px;background:var(--gold);color:#140f08;padding:22px 26px;z-index:2}
+.badge b{font-family:var(--serif);font-size:2.4rem;display:block;line-height:1}
+.badge span{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;font-weight:600}
+.stats{display:flex;gap:44px;margin-top:2.4rem;padding-top:2rem;border-top:1px solid var(--line)}
+.stats b{font-family:var(--serif);font-size:2.2rem;color:var(--gold);font-weight:500;display:block}
+.stats span{font-size:.82rem;color:var(--muted)}
+
+/* SERVICES */
+.services{background:var(--bg2)}
+.head-center{text-align:center;margin-bottom:60px}
+.head-center .lead{margin:0 auto}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.svc{background:var(--card);border:1px solid var(--line);padding:38px 32px;transition:.3s;position:relative;overflow:hidden}
+.svc:hover{border-color:var(--gold);transform:translateY(-4px)}
+.svc .ico{width:54px;height:54px;border:1px solid rgba(201,162,91,.4);display:grid;place-items:center;color:var(--gold);margin-bottom:22px}
+.svc h3{font-size:1.4rem;margin-bottom:.6rem}
+.svc p{color:var(--muted);font-size:.93rem}
+.svc .num{position:absolute;top:18px;right:24px;font-family:var(--serif);font-size:3rem;color:rgba(201,162,91,.08)}
+
+/* MENU */
+.tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:50px}
+.tab{background:none;border:1px solid var(--line);color:var(--muted);padding:.7rem 1.4rem;cursor:pointer;font-family:var(--sans);font-size:.88rem;transition:.2s}
+.tab.on,.tab:hover{border-color:var(--gold);color:var(--gold)}
+.menu-panel{display:none;grid-template-columns:1fr 1fr;gap:6px 70px}
+.menu-panel.on{display:grid;animation:fade .4s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.dish{padding:20px 0;border-bottom:1px dashed var(--line)}
+.dish-top{display:flex;align-items:baseline;gap:12px}
+.dish h4{font-family:var(--serif);font-size:1.2rem;font-weight:500}
+.dish .fill{flex:1;border-bottom:1px dotted #4a4036;transform:translateY(-4px)}
+.dish .price{color:var(--gold);font-weight:500;white-space:nowrap}
+.dish p{color:var(--muted);font-size:.88rem;margin-top:4px}
+.tag{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;background:var(--red);color:#fff;padding:2px 7px;margin-left:8px;vertical-align:middle;font-family:var(--sans)}
+.menu-note{text-align:center;margin-top:40px;color:var(--muted);font-size:.85rem}
+.feature{display:grid;grid-template-columns:1.1fr 1fr;margin-top:80px;background:var(--card);border:1px solid var(--line)}
+.feature img{width:100%;height:100%;min-height:380px;object-fit:cover}
+.feature div{padding:56px}
+.feature h3{font-size:2.2rem;margin:.6rem 0 1rem}
+
+/* GALLERY */
+.gallery{background:var(--bg2)}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:12px}
+.gal div{overflow:hidden;position:relative}
+.gal img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.gal div:hover img{transform:scale(1.07)}
+.gal .w2{grid-column:span 2}.gal .h2{grid-row:span 2}
+.gal span{position:absolute;left:16px;bottom:14px;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;background:rgba(15,13,11,.75);padding:5px 10px}
+
+/* REVIEWS */
+.rating-big{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:50px}
+.rating-big b{font-family:var(--serif);font-size:3.4rem;color:var(--gold);font-weight:500}
+.stars{color:var(--gold);letter-spacing:3px}
+.review{background:var(--card);border:1px solid var(--line);padding:34px}
+.review .q{font-family:var(--serif);font-size:3.5rem;color:var(--gold);line-height:.5;height:24px}
+.review p{font-family:var(--serif);font-size:1.15rem;font-style:italic;margin:14px 0 22px}
+.review .who{display:flex;align-items:center;gap:12px;font-size:.88rem}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--gold);color:#140f08;display:grid;place-items:center;font-weight:600}
+.review .who span{color:var(--muted);font-size:.78rem;display:block}
+
+/* RESERVATION */
+.reserve{background:linear-gradient(rgba(15,13,11,.88),rgba(15,13,11,.92)),url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=1800&q=75') center/cover fixed}
+.reserve .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:center}
+form{background:rgba(23,20,17,.9);border:1px solid var(--line);padding:42px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+form .full{grid-column:1/-1}
+label{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:7px}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);padding:.85rem 1rem;font-family:var(--sans);font-size:.95rem;border-radius:2px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+textarea{resize:vertical;min-height:90px}
+.form-ok{display:none;grid-column:1/-1;color:#4cc36b;font-size:.9rem}
+.check-list{list-style:none;margin-top:28px;display:grid;gap:14px}
+.check-list li{display:flex;gap:12px;align-items:center;color:#cfc5b8}
+.check-list li::before{content:'';width:22px;height:1px;background:var(--gold)}
+
+/* CONTACT */
+.contact .wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:50px}
+.c-item{display:flex;gap:18px;padding:22px 0;border-bottom:1px solid var(--line)}
+.c-item svg{color:var(--gold);flex:none;margin-top:3px}
+.c-item b{display:block;font-weight:500}
+.c-item span,.c-item a{color:var(--muted);font-size:.95rem}
+.c-item a:hover{color:var(--gold)}
+.map{border:1px solid var(--line);min-height:440px;filter:grayscale(.6) invert(.9) hue-rotate(180deg) contrast(.9)}
+.map iframe{width:100%;height:100%;min-height:440px;border:0}
+
+/* FOOTER */
+footer{background:#0a0908;border-top:1px solid var(--line);padding:70px 0 30px}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:50px}
+.foot h5{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;font-weight:500}
+.foot ul{list-style:none;display:grid;gap:10px;font-size:.9rem;color:var(--muted)}
+.foot ul a:hover{color:var(--gold)}
+.foot p{color:var(--muted);font-size:.9rem;margin-top:16px;max-width:300px}
+.copy{border-top:1px solid var(--line);padding-top:26px;display:flex;justify-content:space-between;font-size:.8rem;color:#6f665b;flex-wrap:wrap;gap:10px}
+
+.wa{position:fixed;right:22px;bottom:22px;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.4);transition:.25s}
+.wa:hover{transform:scale(1.08)}
+.reveal{opacity:0;transform:translateY(30px);transition:1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:960px){
+  section{padding:80px 0}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);padding:24px;gap:18px;border-bottom:1px solid var(--line)}
+  .nav-links.open{display:flex}
+  .burger{display:block}
+  .nav-right .btn{display:none}
+  .infobar .wrap{grid-template-columns:1fr 1fr}
+  .info{border-bottom:1px solid var(--line)}
+  .about .wrap,.reserve .wrap,.contact .wrap,.feature{grid-template-columns:1fr}
+  .about-imgs{height:420px}
+  .grid3{grid-template-columns:1fr}
+  .menu-panel{grid-template-columns:1fr}
+  .gal{grid-template-columns:1fr 1fr;grid-auto-rows:170px}
+  .foot{grid-template-columns:1fr 1fr}
+  .feature div{padding:36px}
+}
+@media (max-width:560px){
+  .infobar .wrap{grid-template-columns:1fr}
+  form{grid-template-columns:1fr;padding:28px}
+  .stats{gap:24px}
+  .foot{grid-template-columns:1fr}
+  .badge{left:0}
+}
+html.static .hero{min-height:900px}html.static .reserve{background-attachment:scroll}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo">
+      <div class="logo-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="#c9a25b"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg></div>
+      <div class="logo-text">Maison Nyota<small>Restaurant · Lounge</small></div>
+    </a>
+    <ul class="nav-links" id="links">
+      <li><a href="#about" data-fr="À propos" data-en="About">À propos</a></li>
+      <li><a href="#services" data-fr="Espaces" data-en="Spaces">Espaces</a></li>
+      <li><a href="#menu" data-fr="Menu" data-en="Menu">Menu</a></li>
+      <li><a href="#gallery" data-fr="Galerie" data-en="Gallery">Galerie</a></li>
+      <li><a href="#contact" data-fr="Contact" data-en="Contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="lang"><button class="on" data-lang="fr">FR</button><button data-lang="en">EN</button></div>
+      <a href="#reserve" class="btn btn-gold" data-fr="Réserver" data-en="Book a table">Réserver</a>
+      <button class="burger" id="burger" aria-label="Menu"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h20M3 13h20M3 19h20"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="open-pill"><span class="dot"></span><span data-fr="Ouvert maintenant · 24h/24, 7j/7" data-en="Open now · 24 hours, 7 days">Ouvert maintenant · 24h/24, 7j/7</span></span>
+    <h1 data-fr="Le goût, le confort, <em>à toute heure.</em>" data-en="Great food & comfort, <em>around the clock.</em>">Le goût, le confort, <em>à toute heure.</em></h1>
+    <p data-fr="Restaurant, pizzeria, salons VIP et terrasse au cœur de Yaoundé. Une adresse haut de gamme pour vos déjeuners, dîners, soirées et événements privés." data-en="Restaurant, pizzeria, VIP lounges and terrace in the heart of Yaoundé. An upscale address for lunch, dinner, nights out and private events.">Restaurant, pizzeria, salons VIP et terrasse au cœur de Yaoundé. Une adresse haut de gamme pour vos déjeuners, dîners, soirées et événements privés.</p>
+    <div class="hero-ctas">
+      <a href="#reserve" class="btn btn-gold" data-fr="Réserver une table" data-en="Book a table">Réserver une table</a>
+      <a href="#menu" class="btn btn-ghost" data-fr="Découvrir le menu" data-en="See the menu">Découvrir le menu</a>
+    </div>
+  </div>
+  <div class="scroll-cue">Scroll ↓</div>
+</header>
+
+<div class="infobar">
+  <div class="wrap">
+    <div class="info"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="14" cy="14" r="11"/><path d="M14 7v7l5 3"/></svg><div><b data-fr="Ouvert 24h/24" data-en="Open 24/7">Ouvert 24h/24</b><span data-fr="Tous les jours" data-en="Every day">Tous les jours</span></div></div>
+    <div class="info"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M14 25s8-7.5 8-13a8 8 0 10-16 0c0 5.5 8 13 8 13z"/><circle cx="14" cy="12" r="3"/></svg><div><b>Yaoundé, Cameroun</b><span>Avenue des Saveurs</span></div></div>
+    <div class="info"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 4h5l2 6-3 2a14 14 0 006 6l2-3 6 2v5a2 2 0 01-2 2A20 20 0 014 6a2 2 0 012-2z"/></svg><div><b><a href="tel:+237600000000">+237 600 00 00 00</a></b><span data-fr="Appel & WhatsApp" data-en="Call & WhatsApp">Appel & WhatsApp</span></div></div>
+    <div class="info"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 18h15V8H3zM18 12h4l3 3v3h-7"/><circle cx="8" cy="21" r="2"/><circle cx="21" cy="21" r="2"/></svg><div><b data-fr="Sur place · Emporter" data-en="Dine-in · Takeaway">Sur place · Emporter</b><span data-fr="Livraison disponible" data-en="Delivery available">Livraison disponible</span></div></div>
+  </div>
+</div>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-imgs reveal">
+      <img class="a1" src="https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?w=900&q=80" alt="Salle du restaurant">
+      <img class="a2" src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=700&q=80" alt="En cuisine">
+      <div class="badge"><b>24/7</b><span data-fr="Toujours ouvert" data-en="Always open">Toujours ouvert</span></div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow" data-fr="Notre maison" data-en="Our house">Notre maison</span>
+      <h2 data-fr="Une adresse haut de gamme à Yaoundé" data-en="An upscale address in Yaoundé">Une adresse haut de gamme à Yaoundé</h2>
+      <p class="lead" data-fr="Maison Nyota réunit sous un même toit un restaurant, une pizzeria, plusieurs salons VIP et une terrasse conviviale. Que ce soit pour un repas d'affaires, une sortie entre amis ou une fête de famille, notre équipe vous accueille jour et nuit avec un service fiable et professionnel." data-en="Maison Nyota brings together a restaurant, a pizzeria, several VIP lounges and a welcoming terrace under one roof. Business lunch, night out with friends or a family celebration, our team welcomes you day and night with reliable, professional service.">Maison Nyota réunit sous un même toit un restaurant, une pizzeria, plusieurs salons VIP et une terrasse conviviale. Que ce soit pour un repas d'affaires, une sortie entre amis ou une fête de famille, notre équipe vous accueille jour et nuit avec un service fiable et professionnel.</p>
+      <div class="stats">
+        <div><b>24h</b><span data-fr="Ouvert chaque jour" data-en="Open every day">Ouvert chaque jour</span></div>
+        <div><b>VIP</b><span data-fr="Salons privés" data-en="Private lounges">Salons privés</span></div>
+        <div><b>120</b><span data-fr="Places assises" data-en="Seats">Places assises</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="head-center reveal">
+      <span class="eyebrow" data-fr="Nos espaces & services" data-en="Spaces & services">Nos espaces & services</span>
+      <h2 data-fr="Tout ce qu'il vous faut, en un seul lieu" data-en="Everything you need, in one place">Tout ce qu'il vous faut, en un seul lieu</h2>
+    </div>
+    <div class="grid3">
+      <div class="svc reveal"><span class="num">01</span><div class="ico"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 2v8a3 3 0 006 0V2M10 2v20M18 2c-2 2-3 5-3 8h3v12"/></svg></div><h3 data-fr="Restaurant" data-en="Restaurant">Restaurant</h3><p data-fr="Cuisine camerounaise et internationale : poissons braisés, grillades, plats mijotés, servis à toute heure." data-en="Cameroonian and international cuisine: grilled fish, barbecue and slow-cooked dishes, served at any hour.">Cuisine camerounaise et internationale : poissons braisés, grillades, plats mijotés, servis à toute heure.</p></div>
+      <div class="svc reveal"><span class="num">02</span><div class="ico"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 21h20z"/><circle cx="10" cy="14" r="1.5"/><circle cx="14" cy="17" r="1.5"/><circle cx="13" cy="10" r="1"/></svg></div><h3 data-fr="Pizzeria" data-en="Pizzeria">Pizzeria</h3><p data-fr="Pizzas généreuses préparées à la commande, à déguster sur place, à emporter ou en livraison." data-en="Generous pizzas made to order: eat in, take away or get them delivered.">Pizzas généreuses préparées à la commande, à déguster sur place, à emporter ou en livraison.</p></div>
+      <div class="svc reveal"><span class="num">03</span><div class="ico"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8l5 4 5-8 5 8 5-4-2 12H4z"/></svg></div><h3 data-fr="Salons VIP" data-en="VIP lounges">Salons VIP</h3><p data-fr="Plusieurs salons privés pour vos anniversaires, réunions d'affaires et soirées en toute discrétion." data-en="Several private rooms for birthdays, business meetings and evenings in complete privacy.">Plusieurs salons privés pour vos anniversaires, réunions d'affaires et soirées en toute discrétion.</p></div>
+      <div class="svc reveal"><span class="num">04</span><div class="ico"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10h20L12 3zM12 10v11M7 21h10"/></svg></div><h3 data-fr="Terrasse" data-en="Terrace">Terrasse</h3><p data-fr="Un espace extérieur agréable pour profiter de la fraîcheur des soirées yaoundéennes." data-en="A pleasant outdoor space to enjoy Yaoundé's cool evenings.">Un espace extérieur agréable pour profiter de la fraîcheur des soirées yaoundéennes.</p></div>
+      <div class="svc reveal"><span class="num">05</span><div class="ico"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 16h12V6H3zM15 10h4l3 3v3h-7"/><circle cx="7" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg></div><h3 data-fr="Livraison & emporter" data-en="Delivery & takeaway">Livraison & emporter</h3><p data-fr="Commandez par téléphone ou WhatsApp, nous livrons rapidement à Yaoundé, jour et nuit." data-en="Order by phone or WhatsApp; we deliver quickly across Yaoundé, day and night.">Commandez par téléphone ou WhatsApp, nous livrons rapidement à Yaoundé, jour et nuit.</p></div>
+      <div class="svc reveal"><span class="num">06</span><div class="ico"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21h18M5 21V10l7-6 7 6v11M9 21v-6h6v6"/></svg></div><h3 data-fr="Événements & traiteur" data-en="Events & catering">Événements & traiteur</h3><p data-fr="Anniversaires, mariages, séminaires : nous organisons et servons vos événements, sur place ou chez vous." data-en="Birthdays, weddings, seminars: we host and cater your events, on site or at your venue.">Anniversaires, mariages, séminaires : nous organisons et servons vos événements, sur place ou chez vous.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="head-center reveal">
+      <span class="eyebrow" data-fr="La carte" data-en="The menu">La carte</span>
+      <h2 data-fr="Saveurs d'ici et d'ailleurs" data-en="Local and international flavours">Saveurs d'ici et d'ailleurs</h2>
+    </div>
+    <div class="tabs">
+      <button class="tab on" data-tab="t1" data-fr="Spécialités" data-en="Specialities">Spécialités</button>
+      <button class="tab" data-tab="t2" data-fr="Pizzas" data-en="Pizzas">Pizzas</button>
+      <button class="tab" data-tab="t3" data-fr="Grillades" data-en="Grill">Grillades</button>
+      <button class="tab" data-tab="t4" data-fr="Boissons" data-en="Drinks">Boissons</button>
+    </div>
+
+    <div class="menu-panel on" id="t1">
+      <div class="dish"><div class="dish-top"><h4>Poisson Silure Braisé<span class="tag">Signature</span></h4><span class="fill"></span><span class="price">6 000 F</span></div><p data-fr="Silure entier braisé au feu de bois, sauce piquante, plantains ou bâton de manioc." data-en="Whole catfish grilled over wood fire, spicy sauce, plantains or cassava sticks.">Silure entier braisé au feu de bois, sauce piquante, plantains ou bâton de manioc.</p></div>
+      <div class="dish"><div class="dish-top"><h4>Poisson Bar Braisé</h4><span class="fill"></span><span class="price">7 000 F</span></div><p data-fr="Bar frais mariné aux épices, frites de plantain ou miondo." data-en="Fresh sea bass marinated in spices, plantain fries or miondo.">Bar frais mariné aux épices, frites de plantain ou miondo.</p></div>
+      <div class="dish"><div class="dish-top"><h4>Ndolé Viande & Crevettes</h4><span class="fill"></span><span class="price">4 500 F</span></div><p data-fr="Le plat national, feuilles de ndolé, arachides, bœuf et crevettes." data-en="The national dish: ndolé leaves, peanuts, beef and shrimp.">Le plat national, feuilles de ndolé, arachides, bœuf et crevettes.</p></div>
+      <div class="dish"><div class="dish-top"><h4>Poulet DG</h4><span class="fill"></span><span class="price">5 000 F</span></div><p data-fr="Poulet sauté aux plantains mûrs, carottes et haricots verts." data-en="Sautéed chicken with ripe plantains, carrots and green beans.">Poulet sauté aux plantains mûrs, carottes et haricots verts.</p></div>
+      <div class="dish"><div class="dish-top"><h4>Eru & Water Fufu</h4><span class="fill"></span><span class="price">3 500 F</span></div><p data-fr="Légumes eru mijotés, peau de bœuf et poisson fumé." data-en="Slow-cooked eru greens, cow skin and smoked fish.">Légumes eru mijotés, peau de bœuf et poisson fumé.</p></div>
+      <div class="dish"><div class="dish-top"><h4>Okok Sucré</h4><span class="fill"></span><span class="price">3 000 F</span></div><p data-fr="Feuilles d'okok, pâte d'arachide, servi avec bâton de manioc." data-en="Okok leaves in peanut paste, served with cassava sticks.">Feuilles d'okok, pâte d'arachide, servi avec bâton de manioc.</p></div>
+    </div>
+
+    <div class="menu-panel" id="t2">
+      <div class="dish"><div class="dish-top"><h4>Margherita</h4><span class="fill"></span><span class="price">4 000 F</span></div><p data-fr="Sauce tomate, mozzarella, basilic." data-en="Tomato sauce, mozzarella, basil.">Sauce tomate, mozzarella, basilic.</p></div>
+      <div class="dish"><div class="dish-top"><h4>La Nyota<span class="tag">Maison</span></h4><span class="fill"></span><span class="price">7 000 F</span></div><p data-fr="Bœuf haché, poulet, champignons, poivrons, oignons, double fromage." data-en="Minced beef, chicken, mushrooms, peppers, onions, double cheese.">Bœuf haché, poulet, champignons, poivrons, oignons, double fromage.</p></div>
+      <div class="dish"><div class="dish-top"><h4>Reine</h4><span class="fill"></span><span class="price">5 000 F</span></div><p data-fr="Jambon, champignons, mozzarella." data-en="Ham, mushrooms, mozzarella.">Jambon, champignons, mozzarella.</p></div>
+      <div class="dish"><div class="dish-top"><h4>Fruits de Mer</h4><span class="fill"></span><span class="price">7 500 F</span></div><p data-fr="Crevettes, calamars, ail, persil." data-en="Shrimp, squid, garlic, parsley.">Crevettes, calamars, ail, persil.</p></div>
+      <div class="dish"><div class="dish-top"><h4>Poulet BBQ</h4><span class="fill"></span><span class="price">6 000 F</span></div><p data-fr="Poulet mariné, sauce barbecue, oignons rouges." data-en="Marinated chicken, barbecue sauce, red onions.">Poulet mariné, sauce barbecue, oignons rouges.</p></div>
+      <div class="dish"><div class="dish-top"><h4>Végétarienne</h4><span class="fill"></span><span class="price">4 500 F</span></div><p data-fr="Légumes grillés, olives, mozzarella." data-en="Grilled vegetables, olives, mozzarella.">Légumes grillés, olives, mozzarella.</p></div>
+    </div>
+
+    <div class="menu-panel" id="t3">
+      <div class="dish"><div class="dish-top"><h4>Poulet Braisé Entier</h4><span class="fill"></span><span class="price">8 000 F</span></div><p data-fr="Poulet fermier mariné, braisé lentement, accompagnement au choix." data-en="Marinated farm chicken, slowly grilled, choice of side.">Poulet fermier mariné, braisé lentement, accompagnement au choix.</p></div>
+      <div class="dish"><div class="dish-top"><h4>Soya de Bœuf</h4><span class="fill"></span><span class="price">2 500 F</span></div><p data-fr="Brochettes de bœuf épicées façon soya, oignons et piment." data-en="Spicy suya-style beef skewers with onions and chilli.">Brochettes de bœuf épicées façon soya, oignons et piment.</p></div>
+      <div class="dish"><div class="dish-top"><h4>Côtes de Porc</h4><span class="fill"></span><span class="price">5 000 F</span></div><p data-fr="Côtes grillées, sauce maison, frites." data-en="Grilled ribs, house sauce, fries.">Côtes grillées, sauce maison, frites.</p></div>
+      <div class="dish"><div class="dish-top"><h4>Brochettes de Gésier</h4><span class="fill"></span><span class="price">2 000 F</span></div><p data-fr="Gésiers marinés et grillés, idéal pour l'apéro." data-en="Marinated grilled gizzards, perfect with drinks.">Gésiers marinés et grillés, idéal pour l'apéro.</p></div>
+    </div>
+
+    <div class="menu-panel" id="t4">
+      <div class="dish"><div class="dish-top"><h4 data-fr="Bières locales" data-en="Local beers">Bières locales</h4><span class="fill"></span><span class="price">800 F</span></div><p>33 Export, Castel, Mützig, Guinness…</p></div>
+      <div class="dish"><div class="dish-top"><h4 data-fr="Jus naturels" data-en="Fresh juices">Jus naturels</h4><span class="fill"></span><span class="price">1 500 F</span></div><p data-fr="Foléré, gingembre, ananas, baobab." data-en="Hibiscus, ginger, pineapple, baobab.">Foléré, gingembre, ananas, baobab.</p></div>
+      <div class="dish"><div class="dish-top"><h4 data-fr="Vins (bouteille)" data-en="Wine (bottle)">Vins (bouteille)</h4><span class="fill"></span><span class="price">dès 12 000 F</span></div><p data-fr="Sélection de rouges, blancs et rosés." data-en="Selection of reds, whites and rosés.">Sélection de rouges, blancs et rosés.</p></div>
+      <div class="dish"><div class="dish-top"><h4 data-fr="Champagne & spiritueux" data-en="Champagne & spirits">Champagne & spiritueux</h4><span class="fill"></span><span class="price" data-fr="Carte VIP" data-en="VIP list">Carte VIP</span></div><p data-fr="Service bouteille dans nos salons VIP." data-en="Bottle service in our VIP lounges.">Service bouteille dans nos salons VIP.</p></div>
+    </div>
+    <p class="menu-note" data-fr="Prix en FCFA. Carte complète disponible sur place ou sur WhatsApp." data-en="Prices in FCFA. Full menu available on site or on WhatsApp.">Prix en FCFA. Carte complète disponible sur place ou sur WhatsApp.</p>
+
+    <div class="feature reveal">
+      <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=1100&q=80" alt="Poisson braisé">
+      <div>
+        <span class="eyebrow" data-fr="Le plat du chef" data-en="Chef's pick">Le plat du chef</span>
+        <h3>Poisson Silure Braisé</h3>
+        <p class="lead" data-fr="Notre plat phare : silure frais mariné aux épices du pays, braisé lentement au feu de bois et servi avec sa sauce pimentée maison. Un incontournable, à toute heure du jour et de la nuit." data-en="Our flagship dish: fresh catfish marinated in local spices, slowly grilled over wood fire and served with our homemade chilli sauce. A must, at any hour of the day or night.">Notre plat phare : silure frais mariné aux épices du pays, braisé lentement au feu de bois et servi avec sa sauce pimentée maison. Un incontournable, à toute heure du jour et de la nuit.</p>
+        <br><a href="https://wa.me/237600000000?text=Bonjour%20Maison%20Nyota%2C%20je%20voudrais%20commander%20un%20Poisson%20Silure%20Brais%C3%A9." target="_blank" class="btn btn-gold" data-fr="Commander sur WhatsApp" data-en="Order on WhatsApp">Commander sur WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="head-center reveal">
+      <span class="eyebrow" data-fr="Galerie" data-en="Gallery">Galerie</span>
+      <h2 data-fr="L'ambiance Maison Nyota" data-en="The Maison Nyota vibe">L'ambiance Maison Nyota</h2>
+    </div>
+    <div class="gal reveal">
+      <div class="w2 h2"><img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=1000&q=75" alt=""><span data-fr="Le bar" data-en="The bar">Le bar</span></div>
+      <div><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=75" alt=""><span>Pizzeria</span></div>
+      <div><img src="https://images.unsplash.com/photo-1544148103-0773bf10d330?w=600&q=75" alt=""><span data-fr="La salle" data-en="Dining room">La salle</span></div>
+      <div class="w2"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1000&q=75" alt=""><span data-fr="Espace lounge" data-en="Lounge">Espace lounge</span></div>
+      <div><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=75" alt=""><span data-fr="Nos plats" data-en="Our dishes">Nos plats</span></div>
+      <div><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=75" alt=""><span data-fr="Dîner" data-en="Dinner">Dîner</span></div>
+      <div class="w2"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1000&q=75" alt=""><span data-fr="Terrasse" data-en="Terrace">Terrasse</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="head-center reveal">
+      <span class="eyebrow" data-fr="Ils parlent de nous" data-en="What guests say">Ils parlent de nous</span>
+      <h2 data-fr="Avis de nos clients" data-en="Guest reviews">Avis de nos clients</h2>
+    </div>
+    <div class="rating-big reveal"><b>4.8</b><div><div class="stars">★★★★★</div><span class="lead" style="font-size:.9rem" data-fr="Note moyenne de nos clients" data-en="Average guest rating">Note moyenne de nos clients</span></div></div>
+    <div class="grid3">
+      <div class="review reveal"><div class="q">“</div><p data-fr="Une cuisine savoureuse et un service impeccable, même à 3h du matin. Notre adresse préférée à Yaoundé." data-en="Delicious food and flawless service, even at 3am. Our favourite spot in Yaoundé.">Une cuisine savoureuse et un service impeccable, même à 3h du matin. Notre adresse préférée à Yaoundé.</p><div class="who"><div class="avatar">C</div><div>Carine T.<span data-fr="Cliente fidèle" data-en="Regular guest">Cliente fidèle</span></div></div></div>
+      <div class="review reveal"><div class="q">“</div><p data-fr="Nous avons fêté un anniversaire dans un salon VIP : cadre élégant, équipe aux petits soins. Je recommande." data-en="We celebrated a birthday in a VIP lounge: elegant setting, attentive team. Highly recommended.">Nous avons fêté un anniversaire dans un salon VIP : cadre élégant, équipe aux petits soins. Je recommande.</p><div class="who"><div class="avatar">J</div><div>Jean-Paul M.<span data-fr="Événement privé" data-en="Private event">Événement privé</span></div></div></div>
+      <div class="review reveal"><div class="q">“</div><p data-fr="Le poisson braisé est exceptionnel et la livraison toujours rapide." data-en="The grilled fish is exceptional and delivery is always fast.">Le poisson braisé est exceptionnel et la livraison toujours rapide.</p><div class="who"><div class="avatar">A</div><div>Aïcha B.<span data-fr="Livraison" data-en="Delivery">Livraison</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="reserve" id="reserve">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow" data-fr="Réservation" data-en="Reservations">Réservation</span>
+      <h2 data-fr="Réservez votre table ou votre salon VIP" data-en="Book your table or VIP lounge">Réservez votre table ou votre salon VIP</h2>
+      <p class="lead" data-fr="Remplissez le formulaire : votre demande nous parvient directement sur WhatsApp et nous vous confirmons en quelques minutes." data-en="Fill in the form: your request reaches us directly on WhatsApp and we confirm within minutes.">Remplissez le formulaire : votre demande nous parvient directement sur WhatsApp et nous vous confirmons en quelques minutes.</p>
+      <ul class="check-list">
+        <li data-fr="Confirmation rapide, 24h/24" data-en="Fast confirmation, 24/7">Confirmation rapide, 24h/24</li>
+        <li data-fr="Salons VIP pour anniversaires & événements" data-en="VIP lounges for birthdays & events">Salons VIP pour anniversaires & événements</li>
+        <li data-fr="Commandes de groupe et traiteur sur demande" data-en="Group orders and catering on request">Commandes de groupe et traiteur sur demande</li>
+      </ul>
+    </div>
+    <form id="form" class="reveal">
+      <div><label data-fr="Nom" data-en="Name">Nom</label><input name="name" required></div>
+      <div><label data-fr="Téléphone" data-en="Phone">Téléphone</label><input name="phone" type="tel" required placeholder="+237 6XX XX XX XX"></div>
+      <div><label>Date</label><input name="date" type="date" required></div>
+      <div><label data-fr="Heure" data-en="Time">Heure</label><input name="time" type="time" required></div>
+      <div><label data-fr="Personnes" data-en="Guests">Personnes</label><select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5–8</option><option>9–15</option><option>15+</option></select></div>
+      <div><label data-fr="Espace" data-en="Area">Espace</label><select name="area"><option value="Salle">Salle / Dining room</option><option value="Terrasse">Terrasse / Terrace</option><option value="Salon VIP">Salon VIP / VIP lounge</option></select></div>
+      <div class="full"><label data-fr="Message (optionnel)" data-en="Message (optional)">Message (optionnel)</label><textarea name="msg"></textarea></div>
+      <div class="full"><button class="btn btn-gold" type="submit" style="width:100%;justify-content:center" data-fr="Envoyer la demande via WhatsApp" data-en="Send request via WhatsApp">Envoyer la demande via WhatsApp</button></div>
+      <p class="form-ok" id="ok" data-fr="✓ Ouverture de WhatsApp…" data-en="✓ Opening WhatsApp…">✓ Ouverture de WhatsApp…</p>
+    </form>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Contact</span>
+      <h2 data-fr="Venez nous voir" data-en="Come and visit">Venez nous voir</h2>
+      <div class="c-item"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 21s7-6.5 7-11.5a7 7 0 10-14 0C4 14.5 11 21 11 21z"/><circle cx="11" cy="9.5" r="2.5"/></svg><div><b data-fr="Adresse" data-en="Address">Adresse</b><span>Avenue des Saveurs, Yaoundé, Cameroun</span></div></div>
+      <div class="c-item"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 005 5L15 12l5 2v4a2 2 0 01-2 2A17 17 0 013 5a2 2 0 012-2z"/></svg><div><b data-fr="Téléphone & WhatsApp" data-en="Phone & WhatsApp">Téléphone & WhatsApp</b><a href="tel:+237600000000">+237 600 00 00 00</a></div></div>
+      <div class="c-item"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="9"/><path d="M11 6v5l3.5 2"/></svg><div><b data-fr="Horaires" data-en="Hours">Horaires</b><span data-fr="Ouvert 24h/24 — 7 jours sur 7" data-en="Open 24 hours — 7 days a week">Ouvert 24h/24 — 7 jours sur 7</span></div></div>
+      <br><a class="btn btn-ghost" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Yaound%C3%A9%20Cameroun" data-fr="Itinéraire Maps →" data-en="Directions on Maps →">Itinéraire Maps →</a>
+    </div>
+    <div class="map reveal"><iframe loading="lazy" title="Carte" src="https://www.google.com/maps?q=Yaound%C3%A9+Cameroun&output=embed"></iframe></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="logo"><div class="logo-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="#c9a25b"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg></div><div class="logo-text">Maison Nyota<small>Restaurant · Lounge</small></div></div>
+        <p data-fr="Restaurant, pizzeria, salons VIP et terrasse. Ouvert jour et nuit pour vous servir." data-en="Restaurant, pizzeria, VIP lounges and terrace. Open day and night to serve you.">Restaurant, pizzeria, salons VIP et terrasse. Ouvert jour et nuit pour vous servir.</p>
+      </div>
+      <div><h5>Navigation</h5><ul><li><a href="#about" data-fr="À propos" data-en="About">À propos</a></li><li><a href="#menu">Menu</a></li><li><a href="#gallery" data-fr="Galerie" data-en="Gallery">Galerie</a></li><li><a href="#reserve" data-fr="Réservation" data-en="Booking">Réservation</a></li></ul></div>
+      <div><h5 data-fr="Services" data-en="Services">Services</h5><ul><li data-fr="Sur place" data-en="Dine-in">Sur place</li><li data-fr="À emporter" data-en="Takeaway">À emporter</li><li data-fr="Livraison" data-en="Delivery">Livraison</li><li data-fr="Salons VIP" data-en="VIP lounges">Salons VIP</li></ul></div>
+      <div><h5>Contact</h5><ul><li><a href="tel:+237600000000">+237 600 00 00 00</a></li><li>Yaoundé, Cameroun</li><li data-fr="Ouvert 24h/24" data-en="Open 24/7">Ouvert 24h/24</li></ul></div>
+    </div>
+    <div class="copy"><span>© <span id="yr"></span> Maison Nyota. <span data-fr="Tous droits réservés." data-en="All rights reserved.">Tous droits réservés.</span></span><span><span data-fr="Projet portfolio · restaurant fictif" data-en="Portfolio project · fictional restaurant">Projet portfolio · restaurant fictif</span></span></div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/237600000000" target="_blank" aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.3c0-.1-.2-.2-.5-.3z"/></svg></a>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+if(location.search.includes('static'))document.documentElement.classList.add('static');
+$('#yr').textContent=new Date().getFullYear();
+// nav
+const nav=$('#nav');addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+$('#burger').onclick=()=>$('#links').classList.toggle('open');
+$$('#links a').forEach(a=>a.onclick=()=>$('#links').classList.remove('open'));
+// language
+let lang=localStorage.getItem('mn-lang')||'fr';
+function setLang(l){lang=l;document.documentElement.lang=l;localStorage.setItem('mn-lang',l);
+  $$('[data-'+l+']').forEach(el=>el.innerHTML=el.dataset[l]);
+  $$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));}
+$$('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+setLang(lang);
+// menu tabs
+$$('.tab').forEach(t=>t.onclick=()=>{$$('.tab').forEach(x=>x.classList.remove('on'));$$('.menu-panel').forEach(p=>p.classList.remove('on'));t.classList.add('on');$('#'+t.dataset.tab).classList.add('on');});
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.reveal').forEach(el=>location.search.includes('static')?el.classList.add('in'):io.observe(el));
+// reservation -> WhatsApp
+const f=$('#form');f.date.min=new Date().toISOString().split('T')[0];
+f.onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));
+  const txt=(lang==='fr'
+    ?`Bonjour Maison Nyota, je souhaite réserver :\n• Nom : ${d.name}\n• Tél : ${d.phone}\n• Date : ${d.date} à ${d.time}\n• Personnes : ${d.guests}\n• Espace : ${d.area}`
+    :`Hello Maison Nyota, I'd like to book:\n• Name: ${d.name}\n• Phone: ${d.phone}\n• Date: ${d.date} at ${d.time}\n• Guests: ${d.guests}\n• Area: ${d.area}`)
+    +(d.msg?`\n• ${d.msg}`:'');
+  $('#ok').style.display='block';
+  window.open('https://wa.me/237600000000?text='+encodeURIComponent(txt),'_blank');};
+</script>
+</body>
+</html>
